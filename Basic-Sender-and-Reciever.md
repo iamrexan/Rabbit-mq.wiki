@@ -1,7 +1,7 @@
 `// Sender
 
-$connection = new AMPWStreamConnection();// create connection
-$channel = $connection->channel(); // Create channel
+`$connection = new AMPWStreamConnection('localhost', port no., 'usernmae', 'password');// create connection`
+`$channel = $connection->channel(); // Create channel`
 
         $channel->queue_declare(
             'name',    #queue name - Queue names may be up to 255 bytes of UTF-8 characters
@@ -11,14 +11,15 @@ $channel = $connection->channel(); // Create channel
             false           #autodelete - queue is deleted when last consumer unsubscribes
             );
 
-$msg = new AMPQMessage(''); // Create message
-$channel->basic_publish('$msg', '', 'queue name'); // publish queue
-
+`$msg = new AMPQMessage('some message string'); // Create message`
+`$channel->basic_publish('$msg', '', 'queue name'); // publish queue`
+`# close your channel`
+`# close your connection`
 
 // Reciever
 
-$connection = new AMPWStreamConnection();// create connection
-$channel = $connection->channel(); // Create channel
+`$connection = new AMPWStreamConnection(Same as sender);// create connection`
+`$channel = $connection->channel(); // Create chann`el
 
         $channel->queue_declare(
             'name',    #queue name - Queue names may be up to 255 bytes of UTF-8 characters
@@ -28,13 +29,13 @@ $channel = $connection->channel(); // Create channel
             false           #autodelete - queue is deleted when last consumer unsubscribes
             );
 
-echo "some message to wait" // waiting message
-$channel->basic_consume('name of the queue', '', false, false, false, $calbackfunction); //basic consume data
+`echo "some message to wait" // waiting message`
+`$channel->basic_consume('name of the queue', '', false, false, false, $calbackfunction); //basic consume data`
 
-$callbackfunction = function($msg) { echo 'some message'; } // Create a call back funciton
+`$callbackfunction = function($msg) { echo 'some message'; } // Create a call back funciton`
 
 // wait for a while untill msg recieved from sender
-while(count($channel->callbacks)) {
-	$channel->wait();
-}
+`while(count($channel->callbacks)) {`
+	`$channel->wait();`
+`}`
 `
