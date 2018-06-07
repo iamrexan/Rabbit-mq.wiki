@@ -1,4 +1,4 @@
-// Sender
+`// Sender
 
 $connection = new AMPWStreamConnection();// create connection
 $channel = $connection->channel(); // Create channel
@@ -37,3 +37,4 @@ $callbackfunction = function($msg) { echo 'some message'; } // Create a call bac
 while(count($channel->callbacks)) {
 	$channel->wait();
 }
+`
